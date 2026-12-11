@@ -2,6 +2,12 @@ const { config } = require('./config/env');
 const { connectDB } = require('./config/db');
 const { createApp } = require('./app');
 
+console.log('MongoDB configuration check:', {
+  uriExists: Boolean(config.mongoUri),
+  uriStartsWithSrv: config.mongoUri?.startsWith('mongodb+srv://'),
+  environment: config.nodeEnv
+});
+
 async function start() {
   try {
     await connectDB();

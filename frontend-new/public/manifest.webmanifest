@@ -1,0 +1,16 @@
+{
+  "name": "PashuMitra — Sheep & Goat Herd Management",
+  "short_name": "PashuMitra",
+  "description": "Multilingual AI-powered livestock registration, QR tracking, veterinary care, and spoken herd health alerts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

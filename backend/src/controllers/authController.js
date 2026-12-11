@@ -152,7 +152,12 @@ async function register(req, res, next) {
         });
       }
     }
-
+console.log('USER MODEL DIAGNOSTIC:', {
+  modelName: User.modelName,
+  collectionName: User.collection.name,
+  databaseName: User.db.name,
+  mongooseVersion: require('mongoose').version
+});
     const existingPhone = await User.findOne({ phone: resolvedPhone });
     if (existingPhone) {
       return res.status(409).json({ success: false, message: 'Phone number already registered' });

@@ -1,11 +1,48 @@
+
+const mongoose = require('mongoose');
+
 const Animal = require('../models/Animal');
 const VeterinarianDirectory = require('../models/VeterinaryDirectory');
 const VeterinarianProfile = require('../models/VeterinarianProfile');
 const User = require('../models/User');
+
 const { logAudit } = require('../services/auditService');
-const mongoose = require('mongoose');
 
+const {
+  registerAnimal,
+  listAnimals
+} = require('./animalController');
 
+// ============================================
+// ADD SHEEP
+// Reuse the existing animal registration logic
+// ============================================
+async function addSheep(req, res, next) {
+  try {
+    if (
+      req.body.species !== undefined &&
+      req.body.species !== 'sheep'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'This endpoint only supports sheep registration'
+      });
+    }
+
+    req.body = {
+      ...req.body,
+      species: 'sheep'
+    };
+
+    return registerAnimal(req, res, next);
+  } catch (err) {
+    return next(err);
+  }
+}
+
+// ============================================
+// GRANT VETERINARIAN ACCESS
+// ============================================
 async function grantAccess(req, res, next) {
   try {
     const herderId = req.user.id;
@@ -130,3 +167,27 @@ async function grantAccess(req, res, next) {
     return next(err);
   }
 }
+
+// ============================================
+// GET MY SHEEP
+// Reuse existing animal listing functionality
+// ============================================
+async function getMySheep(req, res, next) {
+  const sheepRequest = Object.create(req);
+
+  sheepRequest.query = {
+    ...req.query,
+    species: 'sheep'
+  };
+
+  return listAnimals(sheepRequest, res, next);
+}
+
+// ============================================
+// EXPORT CONTROLLERS
+// ============================================
+module.exports = {
+  addSheep,
+  grantAccess,
+  getMySheep
+};

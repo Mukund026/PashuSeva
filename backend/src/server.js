@@ -17,7 +17,7 @@ async function start() {
       console.log(`Backend running on port ${config.port}`);
     });
   } catch (err) {
-    console.error('Failed to start server:', err.message);
+    console.error('Failed to start server:', err.stack || err);
     process.exit(1);
   }
 }
